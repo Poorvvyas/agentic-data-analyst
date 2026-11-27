@@ -1,0 +1,12 @@
+[
+  {"id": 1, "dataset": "sales", "question": "How many sales records are in the dataset?", "type": "number", "expected": 480},
+  {"id": 2, "dataset": "sales", "question": "Which region had the biggest drop in revenue in Q4 2025 compared with Q3 2025?", "type": "contains", "expected": ["West"]},
+  {"id": 3, "dataset": "sales", "question": "Which product earned the highest total revenue across 2024 and 2025?", "type": "contains", "expected": ["Product C", "product C", " C "]},
+  {"id": 4, "dataset": "sales", "question": "Show the monthly revenue trend for 2025 and point out any unusual month.", "type": "contains", "expected": ["2025-03", "March"]},
+  {"id": 5, "dataset": "air_quality", "question": "How many air quality readings are there in total?", "type": "number", "expected": 1460},
+  {"id": 6, "dataset": "air_quality", "question": "Which city has the highest average PM2.5?", "type": "contains", "expected": ["Delhi"]},
+  {"id": 7, "dataset": "air_quality", "question": "Which city has the lowest average PM2.5?", "type": "contains", "expected": ["Chennai"]},
+  {"id": 8, "dataset": "transport", "question": "How many trips are recorded in the transport data?", "type": "number", "expected": 1000},
+  {"id": 9, "dataset": "transport", "question": "Which route carried the most passengers in total?", "type": "contains", "expected": ["R3"]},
+  {"id": 10, "dataset": "transport", "question": "Which route has the highest average delay in minutes?", "type": "contains", "expected": ["R5"]}
+]

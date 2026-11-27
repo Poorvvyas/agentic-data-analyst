@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/app.db
+data/chroma/
+data/checkpoints.sqlite*
+data/sample/*.csv
+data/sample/*.parquet
+spark-warehouse/
+metastore_db/
+derby.log
+tests/eval_results.json
+.ipynb_checkpoints/
