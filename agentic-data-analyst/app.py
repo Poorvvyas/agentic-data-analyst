@@ -15,8 +15,9 @@ st.set_page_config(page_title="Agentic Data Analyst", page_icon="📊", layout="
 @st.cache_resource
 def get_analyst() -> Analyst | None:
     db.init_db()
-    # Auto-seed datasets on cloud deploy if not already registered
-    if not datasets.list_datasets():
+    # Auto-seed datasets on cloud deploy if not all 11 registered
+    current_count = len(datasets.list_datasets())
+    if current_count < 11:
         try:
             from scripts import generate_sample_data, seed_datasets
             generate_sample_data.main()
