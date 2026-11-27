@@ -77,6 +77,27 @@ with st.sidebar:
 st.title("📊 Agentic Data Analyst")
 st.caption("Ask a question about your data in plain English. The agent plans, runs PySpark/SQL, checks the result and explains it.")
 
+# Quick starter questions
+STARTER_PROMPTS = [
+    "📈 Which region had the highest total revenue in 2025?",
+    "💳 Which merchant category has the highest fraud rate in fintech?",
+    "👥 What is the churn rate by subscription tier in ecommerce?",
+    "🌫️ Compare monthly average PM2.5 in Delhi vs Mumbai with a chart",
+    "🚌 Which bus route experiences the most delays?",
+]
+
+if not ss.turns:
+    st.markdown("##### 💡 Try an example question:")
+    cols = st.columns(len(STARTER_PROMPTS))
+    for col, starter in zip(cols, STARTER_PROMPTS):
+        clean_text = starter.split(" ", 1)[1]
+        if col.button(starter, key=f"starter-{clean_text}", use_container_width=True):
+            ss.turns.append({"role": "user", "text": clean_text})
+            with st.spinner("Planning, running and checking..."):
+                res = analyst.ask(clean_text, session_id=ss.session_id, dataset=None if choice.startswith("(") else choice)
+            handle(res)
+            st.rerun()
+
 if analyst is None:
     st.error("⚠️ **LLM API Key missing or invalid.**")
     st.markdown("""
