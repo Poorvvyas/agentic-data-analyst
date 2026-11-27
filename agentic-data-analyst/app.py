@@ -79,11 +79,12 @@ st.caption("Ask a question about your data in plain English. The agent plans, ru
 
 # Quick starter questions
 STARTER_PROMPTS = [
-    "📈 Which region had the highest total revenue in 2025?",
-    "💳 Which merchant category has the highest fraud rate in fintech?",
-    "👥 What is the churn rate by subscription tier in ecommerce?",
-    "🌫️ Compare monthly average PM2.5 in Delhi vs Mumbai with a chart",
-    "🚌 Which bus route experiences the most delays?",
+    "🔥 Which AI GPU model has the highest out-of-memory crash rate in ai_gpu_clusters?",
+    "⚡ Compare average charging speed by EV model in ev_fleet_telemetry with a chart",
+    "🛡️ What are the top 3 cyber threat vectors with the longest dwell time?",
+    "💰 Which engineering team has the highest cloud cost and idle waste in saas_cloud_costs?",
+    "🪙 Which blockchain has the highest 24h trading volume in crypto_defi_markets?",
+    "🎬 What is the average viewer completion rate by genre in streaming_content_engagement?",
 ]
 
 if not ss.turns:
