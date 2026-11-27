@@ -15,6 +15,14 @@ st.set_page_config(page_title="Agentic Data Analyst", page_icon="📊", layout="
 @st.cache_resource
 def get_analyst() -> Analyst | None:
     db.init_db()
+    # Auto-seed datasets on cloud deploy if not already registered
+    if not datasets.list_datasets():
+        try:
+            from scripts import generate_sample_data, seed_datasets
+            generate_sample_data.main()
+            seed_datasets.main()
+        except Exception:
+            pass
     try:
         return Analyst()
     except Exception as exc:
